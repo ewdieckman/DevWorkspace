@@ -16,4 +16,4 @@ function Invoke-SapsSetup {
 
 }
 
-New-Alias -Name Setup-Wra -Value Invoke-WraSetup -Force
+New-Alias -Name Setup-Saps -Value Invoke-SapsSetup -Force
