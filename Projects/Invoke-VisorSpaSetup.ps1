@@ -10,7 +10,6 @@ function Invoke-VisorSpaSetup {
         -TabColor      $script:TabColor.FrontEnd `
         -ClaudeAccount $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.VisorSpa `
-        -ClaudeSession 'VISOR SPA' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.VisorSpa)'"
 

@@ -10,7 +10,6 @@ function Invoke-DataHubSetup {
         -TabColor      $script:TabColor.FrontEnd `
         -ClaudeAccount $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.DataHub `
-        -ClaudeSession 'DataHub' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.DataHub)'"
 

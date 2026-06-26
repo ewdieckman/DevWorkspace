@@ -10,7 +10,6 @@ function Invoke-SimsApiSetup {
         -TabColor      $script:TabColor.BackEnd `
         -ClaudeAccount $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.SimsApi `
-        -ClaudeSession 'SIMS API' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-DotnetWatch -WorkingDirectory '$($global:Project.SimsApi)' -Project 'src\api\Api.csproj'"
 }

@@ -10,7 +10,6 @@ function Invoke-SimsSpaSetup {
         -TabColor      $script:TabColor.FrontEnd `
         -ClaudeAccount $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.SimsSpa `
-        -ClaudeSession 'VISOR SPA' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.SimsSpa)'"
 

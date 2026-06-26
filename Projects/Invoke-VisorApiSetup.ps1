@@ -10,7 +10,6 @@ function Invoke-VisorApiSetup {
         -TabColor      $script:TabColor.BackEnd `
         -ClaudeAccount $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.VisorApi `
-        -ClaudeSession 'VISOR API' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-DotnetWatch -WorkingDirectory '$($global:Project.VisorApi)' -Project 'src\api\Api.csproj'"
 }

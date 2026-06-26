@@ -108,15 +108,32 @@ Setup-DataHub
 Setup-Saps
 Setup-Wra
 Setup-CalsAdTools     # No dev server pane (editor + shell only)
+Setup-Bitemark        # Monorepo — two-tab 4-pane layout (see below)
+Setup-MusicMatrix     # Monorepo — two-tab 4-pane layout (see below)
 ```
 
-Each command opens a tab with:
+Each single-project command opens a tab with:
 
 | Pane         | Content                                                      |
 | ------------ | ------------------------------------------------------------ |
-| Left         | Claude Code (resumes named session if it exists)             |
+| Left         | Claude Code (fresh session)                                  |
 | Top-right    | Interactive shell at the project directory                   |
 | Bottom-right | Dev server (`npm run dev` or `dotnet watch`) — if configured |
+
+### Monorepo Layout
+
+Repos where the API and SPA live under a single root (e.g. `bitemark`, `musicmatrix`) use
+`Invoke-MonorepoDevSetup`, which opens **two tabs**:
+
+- **Tab 1** — a single full-tab Claude Code session rooted at the repo.
+- **Tab 2** — a 2×2 grid of shells:
+
+  | Pane         | Content                            |
+  | ------------ | ---------------------------------- |
+  | Upper-left   | API command shell                  |
+  | Lower-left   | API dev server (`dotnet watch`)    |
+  | Upper-right  | SPA command shell                  |
+  | Lower-right  | SPA dev server (`npm run dev`)     |
 
 ---
 
@@ -142,7 +159,6 @@ function Invoke-MyAppSetup {
         -TabColor         $script:TabColor.FrontEnd `
         -ClaudeAccount    $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.MyApp `
-        -ClaudeSession    'My App' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.MyApp)'"
 }
@@ -151,6 +167,27 @@ New-Alias -Name Setup-MyApp -Value Invoke-MyAppSetup -Force
 ```
 
 Omit `-IncludeDevServerPane` and `-DevServerCommand` for projects with no dev server.
+
+For a **monorepo** (API + SPA under one root), add the root, API, and SPA paths to the config and
+call `Invoke-MonorepoDevSetup` instead:
+
+```powershell
+function Invoke-MyMonorepoSetup {
+    [CmdletBinding()]
+    param()
+
+    Invoke-MonorepoDevSetup `
+        -TabColor      $script:TabColor.Neutral `
+        -ClaudeAccount $script:ClaudeAccount.Personal `
+        -RepoDirectory $global:Project.MyApp `
+        -ApiDirectory  $global:Project.MyAppApi `
+        -SpaDirectory  $global:Project.MyAppSpa `
+        -ApiDevServerCommand "Invoke-DotnetWatch -WorkingDirectory '$($global:Project.MyAppApi)' -Project 'src\api\Api.csproj'" `
+        -SpaDevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.MyAppSpa)'"
+}
+
+New-Alias -Name Setup-MyApp -Value Invoke-MyMonorepoSetup -Force
+```
 
 No further registration is needed — the barrel loader picks up any `.ps1` file in `Projects\` automatically.
 
@@ -182,10 +219,24 @@ No further registration is needed — the barrel loader picks up any `.ps1` file
 | `-TabColor`             | Yes      | Hex color for the terminal tab (e.g. `'#FF6600'`) |
 | `-ClaudeAccount`        | Yes      | `'work'` or `'personal'`                          |
 | `-WorkingDirectory`     | Yes      | Full path to the project root                     |
-| `-ClaudeSession`        | Yes      | Session name to resume in Claude Code             |
 | `-IncludeDevServerPane` | No       | Switch — adds a third pane for the dev server     |
 | `-DevServerCommand`     | No       | Command string to run in the dev server pane      |
 | `-SplitPauseMs`         | No       | Delay (ms) between pane creation — default `500`  |
+
+> Claude Code always starts a fresh session — no session is resumed.
+
+### `Invoke-MonorepoDevSetup` Parameters
+
+| Parameter               | Required | Description                                          |
+| ----------------------- | -------- | ---------------------------------------------------- |
+| `-TabColor`             | Yes      | Hex color for the terminal tabs (e.g. `'#FF6600'`)   |
+| `-ClaudeAccount`        | Yes      | `'work'` or `'personal'`                             |
+| `-RepoDirectory`        | Yes      | Repo root — Claude tab working directory             |
+| `-ApiDirectory`         | Yes      | API project directory (left column panes)            |
+| `-SpaDirectory`         | Yes      | SPA project directory (right column panes)           |
+| `-ApiDevServerCommand`  | No       | Command for the API dev server pane (lower-left)     |
+| `-SpaDevServerCommand`  | No       | Command for the SPA dev server pane (lower-right)    |
+| `-SplitPauseMs`         | No       | Delay (ms) between pane creation — default `500`     |
 
 ### Dev Server Helpers
 

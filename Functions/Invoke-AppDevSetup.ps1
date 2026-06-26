@@ -4,8 +4,8 @@ function Invoke-AppDevSetup {
         Opens a Windows Terminal tab with a split-pane dev layout for an application project.
 
     .DESCRIPTION
-        Creates a new Windows Terminal tab with a specified color, launches Claude Code
-        in the left pane via Invoke-Claude, and opens two additional split panes (vertical
+        Creates a new Windows Terminal tab with a specified color, launches a fresh Claude Code
+        session in the left pane via Invoke-Claude, and opens two additional split panes (vertical
         then horizontal) set to the project working directory. Optionally adds a third
         pane for a dev server via -IncludeDevServerPane.
 
@@ -17,9 +17,6 @@ function Invoke-AppDevSetup {
 
     .PARAMETER WorkingDirectory
         The full path to the project working directory.
-
-    .PARAMETER ClaudeSession
-        The Claude session name to resume, passed to Invoke-Claude's -ResumeSession parameter.
 
     .PARAMETER DevServerCommand
         Optional command string to run in the dev server pane (pane 3). If omitted,
@@ -34,10 +31,10 @@ function Invoke-AppDevSetup {
         Milliseconds to wait between wt commands. Defaults to 500.
 
     .EXAMPLE
-        Invoke-AppDevSetup -TabColor '#FF6600' -ClaudeAccount 'work' -WorkingDirectory 'C:\Projects\MyApp' -ClaudeSession 'My App'
+        Invoke-AppDevSetup -TabColor '#FF6600' -ClaudeAccount 'work' -WorkingDirectory 'C:\Projects\MyApp'
 
     .EXAMPLE
-        Invoke-AppDevSetup -TabColor '#0078D4' -ClaudeAccount 'personal' -WorkingDirectory $env:USERPROFILE\src\visor-spa -ClaudeSession 'VISOR SPA' -SplitPauseMs 750
+        Invoke-AppDevSetup -TabColor '#0078D4' -ClaudeAccount 'personal' -WorkingDirectory $env:USERPROFILE\src\visor-spa -SplitPauseMs 750
     #>
 
     [CmdletBinding()]
@@ -53,9 +50,6 @@ function Invoke-AppDevSetup {
         [ValidateScript({ Test-Path $_ -PathType Container })]
         [string] $WorkingDirectory,
 
-        [Parameter(Mandatory)]
-        [string] $ClaudeSession,
-
         [Parameter()]
         [string] $DevServerCommand,
 
@@ -70,7 +64,7 @@ function Invoke-AppDevSetup {
     $WorkingDirectory = (Resolve-Path $WorkingDirectory).Path
 
     # Pane 1 � New tab: Claude Code session (left pane)
-    wt --window 0 new-tab --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command  "Invoke-Claude -Account '$ClaudeAccount' -WorkingDirectory '$WorkingDirectory' -ResumeSession '$ClaudeSession'"
+    wt --window 0 new-tab --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command  "Invoke-Claude -Account '$ClaudeAccount' -WorkingDirectory '$WorkingDirectory'"
 
     Start-Sleep -Milliseconds $SplitPauseMs
 

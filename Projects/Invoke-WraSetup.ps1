@@ -10,7 +10,6 @@ function Invoke-WraSetup {
         -TabColor      $script:TabColor.FrontEnd `
         -ClaudeAccount $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.Wra `
-        -ClaudeSession 'WRA' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.Wra)'"
 

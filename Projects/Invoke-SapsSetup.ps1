@@ -10,7 +10,6 @@ function Invoke-SapsSetup {
         -TabColor      $script:TabColor.FrontEnd `
         -ClaudeAccount $script:ClaudeAccount.Work `
         -WorkingDirectory $global:Project.Saps `
-        -ClaudeSession 'SAPS' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.Saps)'"
 

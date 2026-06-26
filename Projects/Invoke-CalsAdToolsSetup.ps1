@@ -9,8 +9,7 @@ function Invoke-CalsAdToolsSetup {
     Invoke-AppDevSetup `
         -TabColor      $script:TabColor.Neutral `
         -ClaudeAccount $script:ClaudeAccount.Work `
-        -WorkingDirectory $global:Project.CalsAdTools `
-        -ClaudeSession 'CALS ADTools' `
+        -WorkingDirectory $global:Project.CalsAdTools
 
 }
 

@@ -10,7 +10,6 @@ function Invoke-NnfDbSpaSetup {
         -TabColor      $script:TabColor.FrontEnd `
         -ClaudeAccount $script:ClaudeAccount.Personal `
         -WorkingDirectory $global:Project.NnfDbSpa `
-        -ClaudeSession 'NeverNotDB SPA' `
         -IncludeDevServerPane `
         -DevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.NnfDbSpa)'"
 
