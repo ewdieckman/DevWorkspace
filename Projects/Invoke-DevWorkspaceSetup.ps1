@@ -1,4 +1,4 @@
-function Invoke-DevWorkspace {
+function Invoke-DevWorkspaceSetup {
     <#
     .SYNOPSIS
         Opens a Windows Terminal dev layout for the Dev Workspace project.
@@ -13,4 +13,4 @@ function Invoke-DevWorkspace {
 
 }
 
-New-Alias -Name Setup-DevWorkspace -Value Invoke-DevWorkspace -Force
+New-Alias -Name Setup-DevWorkspace -Value Invoke-DevWorkspaceSetup -Force

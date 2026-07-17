@@ -60,6 +60,7 @@ $global:Project = @{
     FirewallConfig    = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\firewall\palo-alto-objects'
     KeyTrack          = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\aae\apps\keytrack'
     KeyTrackMpa       = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\aae\apps\keytrack\src\web\ClientApp'
+    Launchpad         = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\users\ewdieckman\launchpad'
     LinuxScripts      = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\linux\linux-scripts'
     LinuxSystemConfig = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\linux\linux-system-config'
     LocalAdmin        = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\local-admin'
