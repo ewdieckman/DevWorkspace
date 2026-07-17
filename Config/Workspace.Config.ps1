@@ -20,6 +20,31 @@ $script:ClaudeAccount = @{
 }
 #endregion
 
+#region OneDrive Accounts
+# Resolves a OneDrive sync-root folder from the per-user registry by matching the
+# account's UserEmail. Returns $null if OneDrive isn't configured for that email
+# on this machine (e.g. only one account is signed in). Exported for ad-hoc use.
+function Get-OneDriveUserFolder {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory)]
+        [string] $UserEmail
+    )
+
+    Get-ChildItem 'HKCU:\Software\Microsoft\OneDrive\Accounts' -ErrorAction SilentlyContinue |
+    ForEach-Object { Get-ItemProperty $_.PSPath } |
+    Where-Object { $_.UserEmail -eq $UserEmail } |
+    Select-Object -First 1 -ExpandProperty UserFolder
+}
+
+# Resolved OneDrive sync roots, used as path bases like $global:CodeHome.
+$global:OneDrive = @{
+    Personal = Get-OneDriveUserFolder -UserEmail 'eric@oggwest.com'
+    Work     = Get-OneDriveUserFolder -UserEmail 'ewdieckman@wisc.edu'
+}
+#endregion
+
 #region Project Paths
 # $global:CodeHome is defined per-machine in $PROFILE, e.g.:
 #   $global:CodeHome = 'D:\Code'
@@ -31,6 +56,7 @@ $global:Project = @{
     BitemarkSpa       = Join-Path $global:CodeHome 'github.com\ewdieckman\bitemark\spa'
     BitemarkApi       = Join-Path $global:CodeHome 'github.com\ewdieckman\bitemark\api'
     DataHub           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\datahub\frontend'
+    DevWorkspace      = Join-Path $global:OneDrive.Personal 'Documents\PowerShell\Modules\DevWorkspace'
     FirewallConfig    = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\firewall\palo-alto-objects'
     KeyTrack          = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\aae\apps\keytrack'
     KeyTrackMpa       = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\aae\apps\keytrack\src\web\ClientApp'
