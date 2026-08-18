@@ -50,6 +50,7 @@ $global:OneDrive = @{
 #   $global:CodeHome = 'D:\Code'
 # All project paths are built relative to it so this config is machine-agnostic.
 $global:Project = @{
+    Arm               = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\arm\frontend'
     AssetUi           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\swsd\asset-ui'
     CalsAdTools       = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\active-directory\cals-adtools'
     Bitemark          = Join-Path $global:CodeHome 'github.com\ewdieckman\bitemark'
