@@ -11,6 +11,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 For **monorepos** (API + SPA under one root), `Invoke-MonorepoDevSetup` opens a separate Claude tab plus a second tab split into a 2×2 grid (API shell / SPA shell on top, API / SPA dev servers below). See `Setup-Bitemark` and `Setup-MusicMatrix`.
 
+For projects where Claude should work from a separate folder (e.g. docs), `Invoke-SplitTabDevSetup` opens a full-tab Claude session in `-ClaudeDirectory` plus a second tab split vertically (command shell | dev server) at `-WorkingDirectory`. See `Setup-DeptInfo`.
+
 ## Loading the Module
 
 No build step — import directly or place the module folder under a path in `$PSModulePath` for auto-loading.
@@ -33,6 +35,7 @@ Setup-Wra
 Setup-CalsAdTools
 Setup-Bitemark            # monorepo two-tab 4-pane layout
 Setup-MusicMatrix         # monorepo two-tab 4-pane layout
+Setup-DeptInfo            # split-tab: Claude in docs tab + SPA shell | npm dev tab
 ```
 
 ## Architecture
@@ -44,9 +47,10 @@ The module uses a **barrel loader pattern**: `DevWorkspace.psm1` dot-sources eve
 1. `Config/Workspace.Config.ps1` — defines `$TabColors`, `$ClaudeAccounts`, and `$ProjectPaths` (all paths built from `$global:CodeHome` for machine-portability)
 2. `Functions/Invoke-AppDevSetup.ps1` — the central orchestrator for single-project layouts; calls `wt` CLI to create the multi-pane terminal layout
 3. `Functions/Invoke-MonorepoDevSetup.ps1` — orchestrator for monorepos; opens a Claude tab plus a 2×2 grid tab (API/SPA shells + dev servers)
-4. `Functions/Invoke-Claude.ps1` — wraps the `claude-work`/`claude-personal` CLI aliases
-5. `Functions/Invoke-DevServer.ps1` — `Invoke-NpmDev` and `Invoke-DotnetWatch` helpers
-6. `Projects/*.ps1` — one file per project; each calls `Invoke-AppDevSetup` (or `Invoke-MonorepoDevSetup`) with hardcoded tab color, account, path, and dev server command
+4. `Functions/Invoke-SplitTabDevSetup.ps1` — orchestrator for a full-tab Claude session in its own directory plus a vertically split code tab (shell | dev server)
+5. `Functions/Invoke-Claude.ps1` — wraps the `claude-work`/`claude-personal` CLI aliases
+6. `Functions/Invoke-DevServer.ps1` — `Invoke-NpmDev` and `Invoke-DotnetWatch` helpers
+7. `Projects/*.ps1` — one file per project; each calls `Invoke-AppDevSetup` (or `Invoke-MonorepoDevSetup` / `Invoke-SplitTabDevSetup`) with hardcoded tab color, account, path, and dev server command
 
 ### Adding a New Project
 

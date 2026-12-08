@@ -110,6 +110,7 @@ Setup-Wra
 Setup-CalsAdTools     # No dev server pane (editor + shell only)
 Setup-Bitemark        # Monorepo — two-tab 4-pane layout (see below)
 Setup-MusicMatrix     # Monorepo — two-tab 4-pane layout (see below)
+Setup-DeptInfo        # Split-tab — docs-rooted Claude tab + SPA shell/dev tab (see below)
 ```
 
 Each single-project command opens a tab with:
@@ -134,6 +135,20 @@ Repos where the API and SPA live under a single root (e.g. `bitemark`, `musicmat
   | Lower-left   | API dev server (`dotnet watch`)    |
   | Upper-right  | SPA command shell                  |
   | Lower-right  | SPA dev server (`npm run dev`)     |
+
+### Split-Tab Layout
+
+Projects where Claude should work from a different folder than the code (e.g. `dept-info`, where
+Claude lives in `documentation\` and the Vue SPA in `frontend\`) use `Invoke-SplitTabDevSetup`,
+which opens **two tabs**:
+
+- **Tab 1** — a single full-tab Claude Code session rooted at `-ClaudeDirectory`.
+- **Tab 2** — a vertical split at `-WorkingDirectory`:
+
+  | Pane  | Content                        |
+  | ----- | ------------------------------ |
+  | Left  | Command shell                  |
+  | Right | Dev server (`npm run dev`)     |
 
 ---
 
@@ -237,6 +252,17 @@ No further registration is needed — the barrel loader picks up any `.ps1` file
 | `-ApiDevServerCommand`  | No       | Command for the API dev server pane (lower-left)     |
 | `-SpaDevServerCommand`  | No       | Command for the SPA dev server pane (lower-right)    |
 | `-SplitPauseMs`         | No       | Delay (ms) between pane creation — default `500`     |
+
+### `Invoke-SplitTabDevSetup` Parameters
+
+| Parameter           | Required | Description                                        |
+| ------------------- | -------- | -------------------------------------------------- |
+| `-TabColor`         | Yes      | Hex color for the terminal tabs (e.g. `'#FF6600'`) |
+| `-ClaudeAccount`    | Yes      | `'work'` or `'personal'`                           |
+| `-ClaudeDirectory`  | Yes      | Claude tab working directory                       |
+| `-WorkingDirectory` | Yes      | Code directory for both panes of tab 2             |
+| `-DevServerCommand` | No       | Command for the dev server pane (right)            |
+| `-SplitPauseMs`     | No       | Delay (ms) between pane creation — default `500`   |
 
 ### Dev Server Helpers
 
