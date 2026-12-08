@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Right pane: Interactive shell at the project directory
 - Bottom-right pane (optional): Dev server (npm/dotnet)
 
-For **monorepos** (API + SPA under one root), `Invoke-MonorepoDevSetup` opens a separate Claude tab plus a second tab split into a 2×2 grid (API shell / SPA shell on top, API / SPA dev servers below). See `Setup-Bitemark` and `Setup-MusicMatrix`.
+For **monorepos** (API + SPA under one root), `Invoke-MonorepoDevSetup` opens a separate Claude tab plus a second tab split into a 2×2 grid (API shell / SPA shell on top, API / SPA dev servers below). `-SpaOnLeft` swaps the columns, and `-RepoDirectory` can point at any folder (e.g. docs). See `Setup-Bitemark`, `Setup-MusicMatrix`, and `Setup-Sims` (Claude in `documentation\`, SPA left / API right).
 
 For projects where Claude should work from a separate folder (e.g. docs), `Invoke-SplitTabDevSetup` opens a full-tab Claude session in `-ClaudeDirectory` plus a second tab split vertically (command shell | dev server) at `-WorkingDirectory`. See `Setup-DeptInfo`.
 

@@ -246,11 +246,12 @@ No further registration is needed — the barrel loader picks up any `.ps1` file
 | ----------------------- | -------- | ---------------------------------------------------- |
 | `-TabColor`             | Yes      | Hex color for the terminal tabs (e.g. `'#FF6600'`)   |
 | `-ClaudeAccount`        | Yes      | `'work'` or `'personal'`                             |
-| `-RepoDirectory`        | Yes      | Repo root — Claude tab working directory             |
-| `-ApiDirectory`         | Yes      | API project directory (left column panes)            |
-| `-SpaDirectory`         | Yes      | SPA project directory (right column panes)           |
-| `-ApiDevServerCommand`  | No       | Command for the API dev server pane (lower-left)     |
-| `-SpaDevServerCommand`  | No       | Command for the SPA dev server pane (lower-right)    |
+| `-RepoDirectory`        | Yes      | Claude tab working directory (repo root or docs)     |
+| `-ApiDirectory`         | Yes      | API project directory (left column by default)       |
+| `-SpaDirectory`         | Yes      | SPA project directory (right column by default)      |
+| `-ApiDevServerCommand`  | No       | Command for the API dev server pane                  |
+| `-SpaDevServerCommand`  | No       | Command for the SPA dev server pane                  |
+| `-SpaOnLeft`            | No       | Switch — swap columns (SPA left, API right)          |
 | `-SplitPauseMs`         | No       | Delay (ms) between pane creation — default `500`     |
 
 ### `Invoke-SplitTabDevSetup` Parameters

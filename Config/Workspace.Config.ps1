@@ -76,6 +76,7 @@ $global:Project = @{
     NnfDbApi          = Join-Path $global:CodeHome 'github.com\ewdieckman\nevernotdb-api'
     NnfDbSpa          = Join-Path $global:CodeHome 'github.com\ewdieckman\nevernotdb-spa'
     Saps              = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\saps\frontend'
+    SimsDocs          = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\sims\documentation'
     SimsSpa           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\sims\spa'
     SimsApi           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\sims\api'
     SshKeys           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\ssh-keys'

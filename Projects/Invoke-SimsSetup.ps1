@@ -1,13 +1,20 @@
 function Invoke-SimsSetup {
     <#
     .SYNOPSIS
-        Opens a Windows Terminal dev layout for the SIMS API and SPA projects.
+        Opens a docs-rooted Claude tab plus a 2x2 grid tab (SPA left, API right) for the SIMS project.
     #>
     [CmdletBinding()]
     param()
 
-    Setup-SimsSpa
-    Setup-SimsApi
+    Invoke-MonorepoDevSetup `
+        -TabColor      $script:TabColor.Neutral `
+        -ClaudeAccount $script:ClaudeAccount.Work `
+        -RepoDirectory $global:Project.SimsDocs `
+        -ApiDirectory  $global:Project.SimsApi `
+        -SpaDirectory  $global:Project.SimsSpa `
+        -SpaOnLeft `
+        -ApiDevServerCommand "Invoke-DotnetWatch -WorkingDirectory '$($global:Project.SimsApi)' -Project 'src\api\Api.csproj'" `
+        -SpaDevServerCommand "Invoke-NpmDev -WorkingDirectory '$($global:Project.SimsSpa)'"
 
 }
 

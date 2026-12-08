@@ -5,13 +5,14 @@ function Invoke-MonorepoDevSetup {
 
     .DESCRIPTION
         Creates two Windows Terminal tabs:
-          Tab 1 - a single full-tab Claude Code session rooted at the repository.
+          Tab 1 - a single full-tab Claude Code session rooted at RepoDirectory.
           Tab 2 - a 2x2 grid of shells:
                     +------------------+------------------+
                     | API cmd shell    | SPA cmd shell    |
                     +------------------+------------------+
                     | API dev server   | SPA dev server   |
                     +------------------+------------------+
+                  Pass -SpaOnLeft to swap the columns (SPA left, API right).
         Claude always starts a fresh session (no resume).
 
     .PARAMETER TabColor
@@ -21,23 +22,27 @@ function Invoke-MonorepoDevSetup {
         The account identifier passed to Invoke-Claude (e.g. 'work' or 'personal').
 
     .PARAMETER RepoDirectory
-        The full path to the monorepo root; used as the Claude tab working directory.
+        The Claude tab working directory - usually the monorepo root, but can be any
+        folder (e.g. a documentation folder).
 
     .PARAMETER ApiDirectory
-        The full path to the API project directory (upper-left / lower-left panes).
+        The full path to the API project directory (API column panes).
 
     .PARAMETER SpaDirectory
-        The full path to the SPA project directory (upper-right / lower-right panes).
+        The full path to the SPA project directory (SPA column panes).
 
     .PARAMETER ApiDevServerCommand
-        Optional command string to run in the API dev server pane (lower-left). If omitted,
+        Optional command string to run in the API dev server pane. If omitted,
         the pane opens at ApiDirectory with no command.
         Example: "Invoke-DotnetWatch -WorkingDirectory 'C:\Dev\app\api' -Project 'src\api\Api.csproj'"
 
     .PARAMETER SpaDevServerCommand
-        Optional command string to run in the SPA dev server pane (lower-right). If omitted,
+        Optional command string to run in the SPA dev server pane. If omitted,
         the pane opens at SpaDirectory with no command.
         Example: "Invoke-NpmDev -WorkingDirectory 'C:\Dev\app\spa'"
+
+    .PARAMETER SpaOnLeft
+        Put the SPA column on the left and the API column on the right.
 
     .PARAMETER SplitPauseMs
         Milliseconds to wait between wt commands. Defaults to 500.
@@ -77,6 +82,9 @@ function Invoke-MonorepoDevSetup {
         [string] $SpaDevServerCommand,
 
         [Parameter()]
+        [switch] $SpaOnLeft,
+
+        [Parameter()]
         [int] $SplitPauseMs = 500
     )
 
@@ -85,48 +93,50 @@ function Invoke-MonorepoDevSetup {
     $ApiDirectory  = (Resolve-Path $ApiDirectory).Path
     $SpaDirectory  = (Resolve-Path $SpaDirectory).Path
 
-    # Tab 1: fresh Claude Code session rooted at the repo
+    # Dev server commands default to just opening at the project directory
+    $apiCommand = if ($PSBoundParameters.ContainsKey('ApiDevServerCommand')) { $ApiDevServerCommand } else { "Set-Location '$ApiDirectory'" }
+    $spaCommand = if ($PSBoundParameters.ContainsKey('SpaDevServerCommand')) { $SpaDevServerCommand } else { "Set-Location '$SpaDirectory'" }
+
+    # Assign columns
+    if ($SpaOnLeft) {
+        $leftDirectory,  $leftCommand  = $SpaDirectory, $spaCommand
+        $rightDirectory, $rightCommand = $ApiDirectory, $apiCommand
+    }
+    else {
+        $leftDirectory,  $leftCommand  = $ApiDirectory, $apiCommand
+        $rightDirectory, $rightCommand = $SpaDirectory, $spaCommand
+    }
+
+    # Tab 1: fresh full-tab Claude Code session
     wt --window 0 new-tab --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "Invoke-Claude -Account '$ClaudeAccount' -WorkingDirectory '$RepoDirectory'"
 
     Start-Sleep -Milliseconds $SplitPauseMs
 
-    # Tab 2, pane 0: API command shell (upper-left)
-    wt --window 0 new-tab --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "Set-Location '$ApiDirectory'"
+    # Tab 2, pane 0: left command shell (upper-left)
+    wt --window 0 new-tab --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "Set-Location '$leftDirectory'"
 
     Start-Sleep -Milliseconds $SplitPauseMs
 
-    # Pane 1: SPA command shell (upper-right) � vertical split of pane 0
-    wt --window 0 split-pane -V --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "Set-Location '$SpaDirectory'"
+    # Pane 1: right command shell (upper-right) - vertical split of pane 0
+    wt --window 0 split-pane -V --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "Set-Location '$rightDirectory'"
 
     Start-Sleep -Milliseconds $SplitPauseMs
 
-    # Pane 2: SPA dev server (lower-right) � horizontal split of the focused pane 1
-    $spaCommand = if ($PSBoundParameters.ContainsKey('SpaDevServerCommand')) {
-        $SpaDevServerCommand
-    }
-    else {
-        "Set-Location '$SpaDirectory'"
-    }
-    wt --window 0 split-pane -H --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "$spaCommand"
+    # Pane 2: right dev server (lower-right) - horizontal split of the focused pane 1
+    wt --window 0 split-pane -H --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "$rightCommand"
 
     Start-Sleep -Milliseconds $SplitPauseMs
 
-    # Refocus pane 0 (API command, upper-left) before splitting the left column
+    # Refocus pane 0 (upper-left) before splitting the left column
     wt --window 0 focus-pane --target 0
 
     Start-Sleep -Milliseconds $SplitPauseMs
 
-    # Pane 3: API dev server (lower-left) � horizontal split of pane 0
-    $apiCommand = if ($PSBoundParameters.ContainsKey('ApiDevServerCommand')) {
-        $ApiDevServerCommand
-    }
-    else {
-        "Set-Location '$ApiDirectory'"
-    }
-    wt --window 0 split-pane -H --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "$apiCommand"
+    # Pane 3: left dev server (lower-left) - horizontal split of pane 0
+    wt --window 0 split-pane -H --tabColor $TabColor -p "PowerShell" -- pwsh -NoExit -Command "$leftCommand"
 
     Start-Sleep -Milliseconds $SplitPauseMs
 
-    # Land focus on the grid's API command pane (upper-left)
+    # Land focus on the upper-left command pane
     wt --window 0 focus-pane --target 0
 }
