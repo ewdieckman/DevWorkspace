@@ -80,6 +80,7 @@ $global:Project = @{
     SimsSpa           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\sims\spa'
     SimsApi           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\sims\api'
     SshKeys           = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\infrastructure\ssh-keys'
+    VisorDocs         = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\visor\documentation'
     VisorSpa          = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\visor\spa'
     VisorApi          = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\visor\api'
     Wra               = Join-Path $global:CodeHome 'git.doit.wisc.edu\cals\appdev\projects\wra\frontend'
