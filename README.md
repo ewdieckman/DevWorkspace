@@ -111,6 +111,7 @@ Setup-CalsAdTools     # No dev server pane (editor + shell only)
 Setup-Bitemark        # Monorepo — two-tab 4-pane layout (see below)
 Setup-MusicMatrix     # Monorepo — two-tab 4-pane layout (see below)
 Setup-DeptInfo        # Split-tab — docs-rooted Claude tab + SPA shell/dev tab (see below)
+Setup-Arm             # Split-tab — docs-rooted Claude tab + SPA shell/dev tab (see below)
 ```
 
 Each single-project command opens a tab with:
